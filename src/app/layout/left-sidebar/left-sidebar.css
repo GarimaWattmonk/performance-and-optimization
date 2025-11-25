@@ -1,0 +1,133 @@
+/* MAIN SIDEBAR CONTAINER */
+.sidebar-container {
+  width: 260px;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 18px;
+  background: #ffffff;
+  border-right: 1px solid #E6E6E6;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  /* display: flex;
+width: 1152px;
+height: 6459.975px; */
+/* align-items: flex-start; */
+/* gap: 288px; */
+}
+
+/* GENERAL SECTION HEADING (OVERALL FILTERS) */
+.sidebar-section-title {
+  font-size: 16px;
+  font-weight: 400;
+  margin-bottom: 2px;
+  color: #101828;
+  font-family: Arimo;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+/* SUB GROUPS (Departments, Quick Filter, etc) */
+.filter-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  width: 224px;
+  padding: 0.8px 0.8px 16.8px 0.8px;
+
+  border-radius: 10px;
+  border: 0.8px solid #E5E7EB;
+  background: #FFF;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.10), 0 1px 2px -1px rgba(0, 0, 0, 0.10);
+}
+
+/* FIELD TITLE */
+.filter-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* ICON + TEXT ROW */
+.icon-row {
+  display: flex;
+  align-items: center;
+}
+
+/* SIDEBAR ICON */
+.icon-row svg {
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+/* CHECKBOX LABELS */
+label {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: #444;
+  user-select: none;
+}
+
+/* CHECKBOX STYLING */
+label input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+/* DATE INPUTS */
+input[type="date"] {
+  font-size: 12px;
+  padding: 6px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  max-width: 100%;
+}
+
+/* QUICK FILTER BUTTONS */
+.filter-btn {
+  background: #F4F4F4;
+  border: 1px solid #E3E3E3;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  width: fit-content;
+  transition: 0.15s ease;
+}
+
+.filter-btn:hover {
+  background: #e7e7e7;
+}
+
+/* ACTIVE SELECTED RANGE BUTTON */
+.filter-btn.active {
+  background: #111DFF;
+  color: #fff;
+  border-color: #111DFF;
+}
+
+/* SCROLLBAR STYLING */
+.sidebar-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-container::-webkit-scrollbar-thumb {
+  background: #bfbfbf;
+  border-radius: 20px;
+}
+
+/* SPACING BETWEEN FILTER BLOCKS */
+.filter-block + .filter-block {
+  margin-top: 4px;
+}
