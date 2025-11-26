@@ -21,15 +21,12 @@ html, body {
 }
 
 ::-webkit-scrollbar-track {
-  /* background: #E6E6E6; */
-  background: #E0E0E0;   /* light grey */
+  background: #E0E0E0;
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb {
-  /* background: #555;
-  border-radius: 6px; */
-  background: #6B7280;   /* dark grey — VERY visible */
+  background: #6B7280;
   border-radius: 10px;
   border: 2px solid #E0E0E0;
 }
