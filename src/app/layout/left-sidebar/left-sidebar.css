@@ -20,129 +20,6 @@
   max-width: 100%;
 }
 
-/* .sidebar-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  width: 100%;
-  gap: 12px;
-}
-
-.sidebar-header-text h2 {
-  margin: 4px 0;
-  font-size: 20px;
-  line-height: 1.2;
-  color: #0F172A;
-}
-
-.eyebrow {
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #6366F1;
-  margin: 0;
-}
-
-.subtext {
-  margin: 0;
-  color: #6B7280;
-  font-size: 12px;
-}
-
-.icon-btn {
-  border: none;
-  background: #EEF2FF;
-  border-radius: 8px;
-  padding: 6px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.sidebar-search {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.search-input {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border: 1px solid #E5E7EB;
-  border-radius: 10px;
-  background: #F9FAFB;
-}
-
-.search-input input {
-  border: none;
-  background: transparent;
-  font-size: 12px;
-  flex: 1;
-  outline: none;
-}
-
-.ghost-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid #D9DFFC;
-  background: #F7F8FF;
-  color: #111DFF;
-  border-radius: 8px;
-  font-size: 12px;
-  padding: 6px 10px;
-  cursor: pointer;
-}
-
-.ghost-btn.small {
-  font-size: 11px;
-  padding: 4px 8px;
-}
-
-.summary-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  width: 100%;
-}
-
-.summary-card {
-  border-radius: 10px;
-  border: 1px solid #E5E7EB;
-  background: #F9FAFB;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.summary-card strong {
-  font-size: 18px;
-  color: #111827;
-}
-
-.summary-card .label {
-  font-size: 11px;
-  color: #6B7280;
-  text-transform: uppercase;
-}
-
-.delta {
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.delta.positive {
-  color: #059669;
-}
-
-.delta.negative {
-  color: #DC2626;
-} */
-
 .sidebar-section-title {
   font-size: 16px;
   font-weight: 400;
@@ -172,12 +49,33 @@
    line-height: 24px;
   font-family: Arimo;
   font-style: normal;
+  cursor: pointer;
 }
 
 .icon-row {
   display: flex;
   align-items: center;
   gap: 6px;
+  width: 100%;
+}
+
+.icon-row .label {
+  flex: 1;              /* takes up remaining space */
+}
+
+.dropdown-arrow {
+  color: #4A5565;
+  font-family: Arimo;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+
+  &.open {
+    transform: rotate(180deg);
+  }
 }
 
 .icon-row svg {
@@ -209,6 +107,51 @@ label input[type="checkbox"] {
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05)
 }
 
+.year-dropdown {
+  max-height: 120px;
+  overflow-y: auto;
+  margin-top: 6px;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  background: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  padding: 6px 0;
+}
+
+/* Custom scrollbar inside dropdown */
+.year-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.year-dropdown::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.year-dropdown::-webkit-scrollbar-thumb {
+  background: #9ca3af;
+  border-radius: 10px;
+}
+
+.year-dropdown::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* Options */
+.year-option {
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #333;
+}
+
+/* Hover effect */
+.year-option:hover {
+  background: #0078d4;
+  color: white;
+  border-radius: 4px;
+}
+
 input[type="date"],
 select {
   font-size: 12px;
@@ -226,13 +169,28 @@ select {
 }
 
 .filter-btn {
-  background: #F4F4F4;
-  border: 1px solid #E3E3E3;
-  padding: 6px 10px;
-  border-radius: 999px;
-  cursor: pointer;
-  font-size: 11px;
-  transition: 0.15s ease;
+  display: flex;
+  width: 91.2px;
+  height: 32px;
+  padding: 0 12px;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  border: 0.8px solid rgba(0, 0, 0, 0.10);
+  background: #FFF;
+
+  color: #0A0A0A;
+  text-align: center;
+  font-family: Arimo;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.filter-btn:last-child {
+  width: 190.4px;
 }
 
 .filter-btn:hover {
@@ -240,9 +198,9 @@ select {
 }
 
 .filter-btn.active {
-  background: #111DFF;
+  background: #0A0A0A;
   color: #fff;
-  border-color: #111DFF;
+  border-color: #0A0A0A;
   box-shadow: 0 4px 12px rgba(17, 29, 255, 0.25);
 }
 
