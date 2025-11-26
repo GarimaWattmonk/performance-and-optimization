@@ -2,37 +2,28 @@
 .sidebar-container {
   display: flex;
   flex-direction: column;
+  width: 288px;
 
-  height: 100vh;
+  max-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+
   padding: 24px;
   gap: 24px;
   align-items: flex-start;
   justify-content: flex-start;
   flex-shrink: 0;
 
-  width: 288px;
   background: #ffffff;
   border-right: 1px solid #E6E6E6;
-
-  /* scrolling */
-  overflow-y: auto;
-  overflow-x: hidden;
   box-sizing: border-box;
   font-family: 'Arimo', sans-serif;
 }
 
-
-/* GENERAL SECTION HEADING (OVERALL FILTERS) */
-.sidebar-section-title {
-  color: #101828;
-  font-family: Arimo;
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 24px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+/* Prevent child width overflow */
+.sidebar-container * {
+  box-sizing: border-box;
+  max-width: 100%;
 }
 
 
@@ -41,7 +32,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  width: 100%;
+  /* width: 100%; */
   padding: 12px;
   box-sizing: border-box;
 
