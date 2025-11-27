@@ -1,0 +1,54 @@
+.kpi-header {
+  display: flex;
+  height: 120px;
+  padding: 24px 16px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+  background: linear-gradient(90deg, #155DFC 0%, #1447E6 100%);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.10), 0 4px 6px -4px rgba(0, 0, 0, 0.10);
+}
+
+.icon{
+  width: 32px;
+  height: 32px;
+  color: #FFFFFF;
+}
+
+.kpi-title {
+  color: #FFF;
+  font-family: Arimo;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 36px;
+}
+
+.kpi-dot {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 2px 10px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  height: 20px;
+  color: #FFF;
+}
+
+.green-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 26843500px;
+  background: #05DF72;
+}
+
+.white-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 26843500px;
+  color: #DBEAFE;
+}
