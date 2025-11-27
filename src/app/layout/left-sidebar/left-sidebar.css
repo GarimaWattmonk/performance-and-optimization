@@ -60,7 +60,7 @@
 }
 
 .icon-row .label {
-  flex: 1;              /* takes up remaining space */
+  flex: 1;
 }
 
 .dropdown-arrow {
@@ -125,7 +125,6 @@ label input[type="checkbox"] {
   max-height: 335px;
 }
 
-/* Custom scrollbar inside dropdown */
 .dropdown::-webkit-scrollbar {
   width: 6px;
 }
@@ -144,7 +143,6 @@ label input[type="checkbox"] {
   background: #6b7280;
 }
 
-/* Options */
 .dropdown-option {
   padding: 8px 12px;
   font-size: 14px;
@@ -152,7 +150,6 @@ label input[type="checkbox"] {
   color: #333;
 }
 
-/* Hover effect */
 .dropdown-option:hover {
   background: #0078d4;
   color: white;
@@ -183,8 +180,6 @@ label input[type="checkbox"] {
   font-family: Arimo;
   font-style: normal;
 }
-
-
 
 input[type="date"],
 select {
