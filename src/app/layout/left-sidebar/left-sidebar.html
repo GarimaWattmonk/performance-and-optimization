@@ -54,13 +54,15 @@
       Custom Date Range
     </div>
 
-    <label>Start Date
+    <div class="date-field">
+      <label>Start Date</label>
       <input type="date" value="2025-10-01">
-    </label>
+    </div>
 
-    <label>End Date
-      <input type="date" value="2025-10-31">
-    </label>
+    <div class="date-field">
+      <label>Start Date</label>
+      <input type="date" value="2025-10-01">
+    </div>
   </div>
 
 
@@ -78,9 +80,9 @@
     </div>
 
     @if (yearDropdownOpen) {
-      <div class="year-dropdown">
+      <div class="dropdown year-dropdown">
         @for(year of years; track $index) {
-          <div class="year-option">{{year}}</div>
+          <div class="dropdown-option">{{year}}</div>
         }
       </div>
     }
@@ -116,9 +118,11 @@
       <span class="dropdown-arrow" [class.open]="stateDropdownOpen">▼</span>
     </div>
     @if(stateDropdownOpen) {
-      @for(state of stateList; track $index) {
-        <label><input type="checkbox">{{state}}</label>
-      }
+      <div class="dropdown state-dropdown">
+        @for(state of stateList; track $index) {
+          <label class="dropdown-option"><input type="checkbox">{{state}}</label>
+        }
+      </div>
     }
   </div>
 
