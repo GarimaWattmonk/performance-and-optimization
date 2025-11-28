@@ -3,7 +3,7 @@
   display: flex;
   height: 100vh;
   width: 100vw;
-  overflow: hidden;       /* prevent body scroll */
+  overflow: hidden;
   background: #f8f9fb;
 }
 
@@ -17,7 +17,7 @@
   flex-shrink: 0;
   box-sizing: border-box;
   background: #fff;
-  overscroll-behavior: contain;   /* keep scroll events local */
+  overscroll-behavior: contain;
 }
 
 /* Dashboard column contains its own scroll area */
@@ -36,6 +36,6 @@
   overflow-y: auto;
   overflow-x: hidden;
   box-sizing: border-box;
-  overscroll-behavior: contain;   /* avoid affecting sidebar */
+  overscroll-behavior: contain;
 }
 

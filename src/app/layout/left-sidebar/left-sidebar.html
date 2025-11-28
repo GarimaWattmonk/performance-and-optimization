@@ -15,9 +15,9 @@
         <path d="M5 17.5V4.16667C5 3.72464 5.17559 3.30072 5.48816 2.98816C5.80072 2.67559 6.22464 2.5 6.66667 2.5H13.3333C13.7754 2.5 14.1993 2.67559 14.5118 2.98816C14.8244 3.30072 15 3.72464 15 4.16667V17.5" stroke="#4A5565" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <span class="label">Departments</span>
-      <span class="dropdown-arrow" [class.open]="companyDropdownOpen">▼</span>
+      <span class="dropdown-arrow" [class.open]="dropDowns().company">▼</span>
     </div>
-    @if(companyDropdownOpen) {
+    @if(dropDowns().company) {
      @for(dept of depatments; track $index) {
       <label><input type="checkbox">{{dept}}</label>
      }
@@ -76,10 +76,10 @@
         <path d="M2.5 8.33398H17.5" stroke="#4A5565" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <span class="label">2025</span>
-      <span class="dropdown-arrow" [class.open]="yearDropdownOpen">▼</span>
+      <span class="dropdown-arrow" [class.open]="dropDowns().year">▼</span>
     </div>
 
-    @if (yearDropdownOpen) {
+    @if (dropDowns().year) {
       <div class="dropdown year-dropdown">
         @for(year of years; track $index) {
           <div class="dropdown-option">{{year}}</div>
@@ -98,9 +98,9 @@
         <path d="M2.5 8.33398H17.5" stroke="#4A5565" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <span class="label">Months</span>
-      <span class="dropdown-arrow" [class.open]="monthDropdownOpen">▼</span>
+      <span class="dropdown-arrow" [class.open]="dropDowns().month">▼</span>
     </div>
-    @if(monthDropdownOpen) {
+    @if(dropDowns().month) {
       @for(month of monthList; track $index) {
         <label><input type="checkbox">{{month}}</label>
       }
@@ -115,9 +115,9 @@
         <path d="M10 10.834C11.3807 10.834 12.5 9.7147 12.5 8.33398C12.5 6.95327 11.3807 5.83398 10 5.83398C8.61929 5.83398 7.5 6.95327 7.5 8.33398C7.5 9.7147 8.61929 10.834 10 10.834Z" stroke="#4A5565" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <span class="label">States</span>
-      <span class="dropdown-arrow" [class.open]="stateDropdownOpen">▼</span>
+      <span class="dropdown-arrow" [class.open]="dropDowns().state">▼</span>
     </div>
-    @if(stateDropdownOpen) {
+    @if(dropDowns().state) {
       <div class="dropdown state-dropdown">
         @for(state of stateList; track $index) {
           <label class="dropdown-option"><input type="checkbox">{{state}}</label>
@@ -136,9 +136,9 @@
         <path d="M7.50033 9.16667C9.34127 9.16667 10.8337 7.67428 10.8337 5.83333C10.8337 3.99238 9.34127 2.5 7.50033 2.5C5.65938 2.5 4.16699 3.99238 4.16699 5.83333C4.16699 7.67428 5.65938 9.16667 7.50033 9.16667Z" stroke="#4A5565" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <span class="label">Clients</span>
-      <span class="dropdown-arrow" [class.open]="clientDropdownOpen">▼</span>
+      <span class="dropdown-arrow" [class.open]="dropDowns().client">▼</span>
     </div>
-    @if(clientDropdownOpen) {
+    @if(dropDowns().client) {
       @for(client of clientList; track $index) {
         <label><input type="checkbox">{{client}}</label>
       }

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CLIENTS, DEPARTMENTS, MONTHS, STATES, YEARS, WEEK_WISE_FILTER } from '../../core/constants';
 
 @Component({
@@ -14,24 +14,18 @@ export class LeftSidebar {
   years = YEARS;
   weekFilterList = WEEK_WISE_FILTER;
 
-  companyDropdownOpen: boolean = false ;
-  yearDropdownOpen: boolean = false;
-  monthDropdownOpen: boolean = false;
-  stateDropdownOpen: boolean = false;
-  clientDropdownOpen: boolean = false;
+  dropDowns = signal<any>({
+    month: false,
+    company: false,
+    year: false,
+    state: false,
+    client: false
+  });
 
-  toggleDropdown(typeOfDropdown:string) {
-    switch(typeOfDropdown) {
-      case 'company': this.companyDropdownOpen = !this.companyDropdownOpen;
-      break;
-      case 'year': this.yearDropdownOpen = !this.yearDropdownOpen;
-      break;
-      case 'month': this.monthDropdownOpen = !this.monthDropdownOpen;
-      break;
-      case 'state': this.stateDropdownOpen = !this.stateDropdownOpen;
-      break;
-      case 'client': this.clientDropdownOpen = !this.clientDropdownOpen;
-      break;
-    }
+  toggleDropdown(typeOfDropdown:any) {
+    this.dropDowns.update(d => ({
+      ...d,
+      [typeOfDropdown]: !d[typeOfDropdown]
+    }));
   }
 }
