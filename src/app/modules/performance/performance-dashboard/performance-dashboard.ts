@@ -6,4 +6,5 @@ import { Component } from '@angular/core';
   styleUrl: './performance-dashboard.css',
 })
 export class PerformanceDashboard {
+  listOfTabs = ['Work Orders','Permit Design','PE Stamp'];
 }
