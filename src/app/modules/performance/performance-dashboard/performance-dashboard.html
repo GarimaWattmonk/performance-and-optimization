@@ -2,12 +2,25 @@
 
   <div class="tab-group">
     @for(tab of listOfTabs; track $index) {
-      <div class="tab-item">{{tab}}</div>
+      <div class="tab-item" (click)="selectTab(tab.value)" [class.active]="selectedTab === tab.value">{{tab.label}}</div>
     }
   </div>
 
   <div class="alerts-container">
-    <!-- your cards go here -->
+    @switch (selectedTab) {
+      @case ('workOrders') {
+         <app-work-orders ></app-work-orders>
+      }
+      @case('permitDesign') {
+        <app-permit-design></app-permit-design>
+      }
+      @case ('permitStamp') {
+        <app-pe-stamp></app-pe-stamp>
+      }
+      @default {
+        <app-work-orders ></app-work-orders>
+      }
+    }
   </div>
 
 </div>
