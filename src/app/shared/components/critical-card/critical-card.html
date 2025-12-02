@@ -1,0 +1,88 @@
+<div class="critical-card-header">
+  <span class="critical-label">🚨 Critical Alerts</span>
+  <span class="critical-chip">Always Visible • Not Filtered</span>
+</div>
+
+
+<div class="critical-card">
+
+  <div class="critical-info">
+    <span [innerHTML]="icons.info"></span>
+    <p><b>Real-time monitoring:</b> Critical alerts are shown regardless of date range or department filters to ensure immediate visibility of urgent issues.</p>
+  </div>
+
+  <div class="critical-cards-wrap">
+    @for (card of criticalCardData; track $index) {
+      <div class="critical-card-content">
+      <div class="critical-icon">
+        @switch (card.cardHeadIconType) {
+          @case ('timer') {
+            <i [innerHTML]="icons.timer"></i>
+          }
+          @case ('rise') {
+             <i [innerHTML]="icons.rise"></i>
+          }
+          @case ('refresh') {
+            <i [innerHTML]="icons.refresh"></i>
+          }
+          @case ('slash') {
+            <i [innerHTML]="icons.slash"></i>
+          }
+        }
+        <span>CRITICAL</span>
+      </div>
+
+      <div class="content">
+        <h2>{{card.cardHeading}}</h2>
+        <p>{{card.cardNote}}</p>
+
+        @if(card.cardInfoBlockType === 'divided') {
+
+          <div class="break-cards">
+            @for (info of card.cardInfoData; track $index) {
+              <div class="card-info-block">
+                <p>{{info}}</p>
+                <span>2</span>
+              </div>
+            }
+          </div>
+
+        } @else {
+          <div class="row-cards" >
+            <p>Overall SLA (>24h)</p>
+            <span>2</span>
+          </div>
+        }
+
+        <h6>⚠️ Overall SLA Violations (New → Current > 24 hours)</h6>
+
+        <div class="design-icon-data">
+          <i [innerHTML]="icons.client"></i>
+          <span class="status-label">View Affected Clients (8)</span>
+        </div>
+
+        <div class="design-link-data">
+          <span class="status-label">Designing Completed (1)</span>
+          <span class="status-link">View Designs</span>
+        </div>
+
+        <h6>⚠️ Overall SLA Violations (New → Current > 24 hours)</h6>
+
+        <div class="design-icon-data">
+          <i [innerHTML]="icons.client"></i>
+          <span class="status-label">View Affected Clients (8)</span>
+        </div>
+
+        <div class="design-link-data">
+          <span class="status-label">Designing Completed (1)</span>
+          <span class="status-link">View Designs</span>
+        </div>
+      </div>
+
+    </div>
+    }
+
+  </div>
+
+</div>
+
