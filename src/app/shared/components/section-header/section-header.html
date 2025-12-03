@@ -1,0 +1,40 @@
+<mat-divider></mat-divider>
+
+<div class="section-header">
+
+  <div class="left-section">
+    <i [innerHTML]="icons.notes"></i>
+
+    <div class="left-heading">
+      <p>📥 Design Inflow</p>
+
+      <div class="filter-select" (click)="toggleDropdown()" [class.open]="isFilterDropdownOpen">
+        <div class="selected">
+          {{ selectedFileType }}
+            <!-- <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <g opacity="0.5">
+                <path d="M4 6L8 10L12 6" stroke="#717182" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </svg> -->
+        </div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <g opacity="0.5">
+                <path d="M4 6L8 10L12 6" stroke="#717182" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </svg>
+
+        @if (isFilterDropdownOpen) {
+          <ul class="dropdown">
+            @for (file of fileTypes; track $index) {
+              <li (click)="selectOption(file)" [class.active]="file === selectedFileType">
+                {{ file }}
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  </div>
+
+</div>
+
