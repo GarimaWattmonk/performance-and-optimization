@@ -1,49 +1,68 @@
-<mat-divider></mat-divider>
+@for (section of sectionHeadingsData; track $index) {
+  @if (section.requiredDivider) {
+    <mat-divider></mat-divider>
+  }
 
-<div class="section-header">
+  <div class="section-header">
 
-  <div class="left-section">
-    <i [innerHTML]="icons.refresh"></i>
+    <div class="left-section">
 
-    <div class="left-heading">
-      <p>📥 Design Inflow</p>
+      @if (section.requiredSectionIcon) {
+        @switch (section.sectionIconType) {
+          @case ('notes') {
+            <i [innerHTML]="icons.notes"></i>
+          }
+          @case ('refresh') {
+            <i [innerHTML]="icons.refresh"></i>
+          }
+        }
 
-      <div class="filter-select" (click)="toggleDropdown()" [class.open]="isFilterDropdownOpen">
-        <div class="selected">
-          {{ selectedFileType }}
-        </div>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <g opacity="0.5">
-            <path d="M4 6L8 10L12 6" stroke="#717182" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-        </svg>
+      }
 
-        @if (isFilterDropdownOpen) {
-          <ul class="dropdown"  (click)="$event.stopPropagation()">
-            @for (file of fileTypes; track $index) {
-              <li (click)="selectOption(file)" [class.selected]="file === selectedFileType">
-                {{ file }}
-                @if(file === selectedFileType) {
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M4.89163 13.2687L9.16582 17.5427L18.7085 8" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
+      <div class="left-heading">
+        <p>{{section.sectionHeading}}</p>
+
+        @if (section.filterRequired) {
+          <div class="filter-select" (click)="toggleDropdown()" [class.open]="isFilterDropdownOpen">
+            <div class="selected">
+              {{ selectedFileType }}
+            </div>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <g opacity="0.5">
+                <path d="M4 6L8 10L12 6" stroke="#717182" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </svg>
+
+            @if (isFilterDropdownOpen) {
+              <ul class="dropdown"  (click)="$event.stopPropagation()">
+                @for (file of fileTypes; track $index) {
+                  <li (click)="selectOption(file)" [class.selected]="file === selectedFileType">
+                    {{ file }}
+                    @if(file === selectedFileType) {
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4.89163 13.2687L9.16582 17.5427L18.7085 8" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    }
+                  </li>
                 }
-              </li>
+              </ul>
             }
-          </ul>
+          </div>
         }
       </div>
     </div>
-  </div>
 
-  <div class="right-section">
-    <span class="dept-filter-chip purple">Account Management</span>
-    <span class="dept-filter-chip green">Field Ops & Scheduling</span>
-    <span class="dept-filter-chip orange">QC</span>
-    <div class="stage-timing-note">
-      <label>Slowest Stage: <span class="stage">Hold Time</span> (23.8h)</label>
+    <div class="right-section">
+      <span class="dept-filter-chip purple">Account Management</span>
+      <span class="dept-filter-chip green">Field Ops & Scheduling</span>
+      <span class="dept-filter-chip orange">QC</span>
+      @if (section.stageTimingInfoRequired) {
+        <div class="stage-timing-note">
+          <label>{{section.stage}}: <span class="stage">Hold Time</span> (23.8h)</label>
+        </div>
+      }
     </div>
-  </div>
 
-</div>
+  </div>
+}
 

@@ -29,7 +29,6 @@ export class CriticalCard implements OnInit{
     this.icons.slash = this.sanitizer.bypassSecurityTrustHtml(SLASH_SVG);
     this.icons.client = this.sanitizer.bypassSecurityTrustHtml(CLIENT_SVG);
 
-    this.fetchDataFromTabType();
   }
 
   ngOnInit(): void {

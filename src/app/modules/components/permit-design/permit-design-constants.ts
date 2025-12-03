@@ -27,4 +27,44 @@ export const PE_DESIGN_CRITICAL_CARDS_DATA =  [
     cardWarningNote: false,
     cardDataType: 'with-icon'
   }
-]
+];
+
+
+export const PE_SECTION_HEADINGS = [
+  {
+    requiredDivider: true,
+    requiredSectionIcon: true,
+    sectionIconType:'notes',
+    sectionHeading: '📥 Design Inflow',
+    filterRequired: false,
+    stageTimingInfoRequired: false,
+    stage:''
+  },
+  {
+    requiredDivider: false,
+    requiredSectionIcon: false,
+    sectionIconType:'',
+    sectionHeading: '📊 Permit Design Turnaround Time',
+    filterRequired: false,
+    stageTimingInfoRequired: true,
+    stage:'Slowest Stage'
+  },
+  {
+    requiredDivider: false,
+    requiredSectionIcon: false,
+    sectionIconType:'',
+    sectionHeading: '⏱️ Overall Completion Time (New to Delivered)',
+    filterRequired: true,
+    stageTimingInfoRequired: false,
+    stage:''
+  },
+  {
+    requiredDivider: true,
+    requiredSectionIcon: true,
+    sectionIconType:'refresh',
+    sectionHeading: '📋 Design Plan Revisions Analysis',
+    filterRequired: false,
+    stageTimingInfoRequired: false,
+    stage:''
+  }
+];
