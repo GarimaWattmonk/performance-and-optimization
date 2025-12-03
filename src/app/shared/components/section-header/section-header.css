@@ -42,8 +42,8 @@ mat-divider {
   border-radius: 8px;
   border: 0.8px solid rgba(0, 0, 0, 0.00);
   background: #F3F3F5;
-   cursor: pointer;
-   position: relative;
+  cursor: pointer;
+  position: relative;
 }
 
 .left-section .left-heading .filter-select .selected {
@@ -104,5 +104,54 @@ mat-divider {
 
 .left-section .left-heading .filter-select li.selected {
   background: #F3F3F3;
+}
+
+.right-section {
+  display: flex;
+  gap: 8px;
+}
+
+.stage-timing-note label{
+  width: 206.563px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #0A0A0A;
+  font-family: Arimo;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.stage {
+  color:#E7000B;
+}
+
+.dept-filter-chip {
+  display: flex;
+  height: 23.988px;
+  padding: 4px 8px;
+  align-items: flex-start;
+  border-radius: 4px;
+  font-family: Arimo;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.dept-filter-chip.purple {
+  background: #F3E8FF;
+  color: #8200DB;
+}
+
+.dept-filter-chip.green {
+  background: #DCFCE7;
+  color: #008236;
+}
+
+.dept-filter-chip.orange {
+  background: #FFEDD4;
+  color: #CA3500;
 }
 

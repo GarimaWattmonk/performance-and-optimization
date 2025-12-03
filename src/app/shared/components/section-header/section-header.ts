@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { NOTES_SVG, REFRESH_SVG } from '../../../core/constants';
+import { NOTES_SVG, REFRESH_SVG, SECTION_REFRESH_SVG } from '../../../core/constants';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { FormsModule } from '@angular/forms';
@@ -23,7 +23,7 @@ export class SectionHeader {
 
  constructor(private sanitizer: DomSanitizer) {
   this.icons.notes = this.sanitizer.bypassSecurityTrustHtml(NOTES_SVG);
-  this.icons.refresh = this.sanitizer.bypassSecurityTrustHtml(REFRESH_SVG);
+  this.icons.refresh = this.sanitizer.bypassSecurityTrustHtml(SECTION_REFRESH_SVG);
  }
 
  toggleDropdown() {
