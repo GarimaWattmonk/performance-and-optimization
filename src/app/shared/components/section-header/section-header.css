@@ -17,7 +17,6 @@ mat-divider {
 .left-section {
   display: flex;
   padding: 0 5.6px 2px 0;
-  /* align-items: flex-end; */
   gap: 8px;
 }
 
@@ -30,6 +29,7 @@ mat-divider {
   line-height: 24px;
   display: flex;
   gap: 12px;
+  position: relative;
 }
 
 .left-section .left-heading .filter-select {
@@ -42,6 +42,8 @@ mat-divider {
   border-radius: 8px;
   border: 0.8px solid rgba(0, 0, 0, 0.00);
   background: #F3F3F5;
+   cursor: pointer;
+   position: relative;
 }
 
 .left-section .left-heading .filter-select .selected {
@@ -68,7 +70,10 @@ mat-divider {
 }
 
  .dropdown {
-  /* max-height: 120px; */
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 140px;
   background: #FFF;
   border-radius: 8px;
   box-shadow: 0px 4px 12px rgba(0,0,0,0.12);
@@ -80,7 +85,15 @@ mat-divider {
 .left-section .left-heading .filter-select .dropdown li {
   padding: 10px 12px;
   transition: background 0.2s;
-  border-radius: 4px;
+  border-radius: 7px;
+  color: #0A0A0A;
+  font-family: Arimo;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+  margin-left: 3px;
+  margin-right: 3px;
 }
 
 
@@ -89,8 +102,7 @@ mat-divider {
 }
 
 
-.left-section .left-heading .filter-select li.active {
-  background: #E9EEF8;
-  font-weight: 600;
+.left-section .left-heading .filter-select li.selected {
+  background: #F3F3F3;
 }
 
