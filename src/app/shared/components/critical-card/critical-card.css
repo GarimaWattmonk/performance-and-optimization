@@ -52,6 +52,7 @@
   border: 1.6px solid #FFC9C9;
   background: #F9FAFB;
   margin-top: 16px;
+  /* margin-bottom: 32px; */
 }
 
 .critical-info {
@@ -121,23 +122,21 @@
 }
 
 .content >p {
-  width: 203px;
   color: #82181A;
   font-family: Arimo;
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
   line-height: 20px;
+  margin-bottom: 35px;
 }
 
 .content .break-cards {
   display: flex;
   gap: 8px;
-  margin-bottom: 35px;
 }
 
 .content .card-info-block {
-  margin-top: 13.2px;
   display: flex;
   width: 152.863px;
   padding: 8px;
@@ -149,7 +148,6 @@
 }
 
 .content .card-info-block >p{
-  /* width: 61px; */
   flex-shrink: 0;
   color: #82181A;
   font-family: Arimo;
@@ -170,13 +168,13 @@
 
 .content .row-cards {
   display: flex;
-  width: 219.738px;
   padding: 8px;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.70);
+  margin-bottom: 35px;
 }
 
 .content .row-cards >p {

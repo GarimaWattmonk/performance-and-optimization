@@ -4,17 +4,18 @@ export const PE_DESIGN_CRITICAL_CARDS_DATA =  [
     cardNote: 'Permits currently violating SLA: 4',
     cardInfoBlockType:'divided',
     cardInfoData:['Overall SLA (>24h)','Stage SLA'],
-    cardDesignData:[
+    cardData:[
       {
         warning:'⚠️ Overall SLA Violations (New → Current > 24 hours)',
-        data:['Overall SLA']
+        data:['Overall SLA'],
       },
       {
         warning:'⚠️ Individual Stage SLA Violations',
-        data:['New','In Designing','Designing Completed','In Review']
+        data:['New','In Designing','Designing Completed','In Review'],
       }],
     cardWarningNote:true,
-    cardDesignDataType: 'with-link'
+    cardDataType: 'with-link',
+    linkName:'View Designs'
   },
 
   { cardHeading: 'High Revision Rate Clients',
@@ -22,8 +23,8 @@ export const PE_DESIGN_CRITICAL_CARDS_DATA =  [
     cardNote: '8 clients with avg revision >1 per design',
     cardInfoBlockType:'row',
     cardInfoData:['Clients with High Revisions'],
-    cardDesignData:'View Clients',
+    cardData:['View Clients'],
     cardWarningNote: false,
-    cardDesignDataType: 'with-icon'
+    cardDataType: 'with-icon'
   }
 ]

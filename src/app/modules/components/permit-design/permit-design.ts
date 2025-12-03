@@ -1,9 +1,11 @@
 import { Component } from '@angular/core';
 import { CriticalCard } from "../../../shared/components/critical-card/critical-card";
+import { MatDividerModule } from '@angular/material/divider';
+import { SectionHeader } from "../../../shared/components/section-header/section-header";
 
 @Component({
   selector: 'app-permit-design',
-  imports: [CriticalCard],
+  imports: [CriticalCard, MatDividerModule, SectionHeader],
   templateUrl: './permit-design.html',
   styleUrl: './permit-design.css',
 })

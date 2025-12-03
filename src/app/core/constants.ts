@@ -54,3 +54,18 @@ export const CLIENT_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" he
                               </clipPath>
                             </defs>
                           </svg>`
+
+export const NOTES_SVG = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <g clip-path="url(#clip0_1_127)">
+                              <path d="M5.00001 18.3334C4.55798 18.3334 4.13406 18.1578 3.8215 17.8452C3.50894 17.5326 3.33334 17.1087 3.33334 16.6667V3.33336C3.33334 2.89133 3.50894 2.46741 3.8215 2.15484C4.13406 1.84228 4.55798 1.66669 5.00001 1.66669H11.6667C11.9305 1.66626 12.1917 1.71802 12.4355 1.819C12.6792 1.91997 12.9005 2.06816 13.0867 2.25502L16.0767 5.24502C16.264 5.43128 16.4127 5.65281 16.5139 5.89682C16.6152 6.14084 16.6671 6.4025 16.6667 6.66669V16.6667C16.6667 17.1087 16.4911 17.5326 16.1785 17.8452C15.866 18.1578 15.442 18.3334 15 18.3334H5.00001Z" stroke="#0A0A0A" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path d="M11.6667 1.66669V5.83335C11.6667 6.05437 11.7545 6.26633 11.9107 6.42261C12.067 6.57889 12.279 6.66669 12.5 6.66669H16.6667" stroke="#0A0A0A" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path d="M8.33332 7.50006H6.66666" stroke="#0A0A0A" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path d="M13.3333 10.8334H6.66666" stroke="#0A0A0A" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path d="M13.3333 14.1667H6.66666" stroke="#0A0A0A" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
+                            <defs>
+                              <clipPath id="clip0_1_127">
+                                <rect width="20" height="20" fill="white"/>
+                              </clipPath>
+                            </defs>
+                          </svg>`
