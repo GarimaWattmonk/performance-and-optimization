@@ -4,14 +4,41 @@
   <div class="metric-card without-note">
     <div class="metric-info">
       @if (data.iconRequired) {
-        <svg  class="svg-stroke-blue"
-        width="20" height="20" viewBox="0 0 20 20" fill="none">
-        <path d="M5.00016 18.3334C4.55814 18.3334 4.13421 18.1578 3.82165 17.8453C3.50909 17.5327 3.3335 17.1088 3.3335 16.6668V3.33342C3.3335 2.89139 3.50909 2.46747 3.82165 2.15491C4.13421 1.84235 4.55814 1.66675 5.00016 1.66675H11.6668C11.9306 1.66632 12.1919 1.71809 12.4356 1.81906C12.6793 1.92003 12.9006 2.06822 13.0868 2.25508L16.0768 5.24508C16.2642 5.43134 16.4128 5.65287 16.5141 5.89689C16.6153 6.1409 16.6673 6.40256 16.6668 6.66675V16.6668C16.6668 17.1088 16.4912 17.5327 16.1787 17.8453C15.8661 18.1578 15.4422 18.3334 15.0002 18.3334H5.00016Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M11.6665 1.66675V5.83341C11.6665 6.05443 11.7543 6.26639 11.9106 6.42267C12.0669 6.57895 12.2788 6.66675 12.4998 6.66675H16.6665" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M8.33317 7.5H6.6665" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M13.3332 10.8333H6.6665" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M13.3332 14.1667H6.6665" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+        @switch (data.iconType) {
+          @case ('notes') {
+            <svg  class="svg-stroke-blue" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M5.00016 18.3334C4.55814 18.3334 4.13421 18.1578 3.82165 17.8453C3.50909 17.5327 3.3335 17.1088 3.3335 16.6668V3.33342C3.3335 2.89139 3.50909 2.46747 3.82165 2.15491C4.13421 1.84235 4.55814 1.66675 5.00016 1.66675H11.6668C11.9306 1.66632 12.1919 1.71809 12.4356 1.81906C12.6793 1.92003 12.9006 2.06822 13.0868 2.25508L16.0768 5.24508C16.2642 5.43134 16.4128 5.65287 16.5141 5.89689C16.6153 6.1409 16.6673 6.40256 16.6668 6.66675V16.6668C16.6668 17.1088 16.4912 17.5327 16.1787 17.8453C15.8661 18.1578 15.4422 18.3334 15.0002 18.3334H5.00016Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11.6665 1.66675V5.83341C11.6665 6.05443 11.7543 6.26639 11.9106 6.42267C12.0669 6.57895 12.2788 6.66675 12.4998 6.66675H16.6665" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8.33317 7.5H6.6665" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13.3332 10.8333H6.6665" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13.3332 14.1667H6.6665" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          }
+          @case ('timer') {
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <g clip-path="url(#clip0_1_669)">
+                <path d="M10 5V10L13.3333 11.6667" stroke="#155DFC" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.99999 18.3334C14.6024 18.3334 18.3333 14.6025 18.3333 10.0001C18.3333 5.39771 14.6024 1.66675 9.99999 1.66675C5.39762 1.66675 1.66666 5.39771 1.66666 10.0001C1.66666 14.6025 5.39762 18.3334 9.99999 18.3334Z" stroke="#155DFC" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <defs>
+                <clipPath id="clip0_1_669">
+                  <rect width="20" height="20" fill="white"/>
+                </clipPath>
+              </defs>
+            </svg>
+          }
+          @case ('play') {
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M4.16669 4.16667C4.1666 3.87342 4.24389 3.58533 4.39076 3.3315C4.53762 3.07767 4.74886 2.86708 5.00315 2.721C5.25743 2.57492 5.54576 2.49853 5.83901 2.49952C6.13227 2.50052 6.42007 2.57887 6.67335 2.72667L16.6709 8.55834C16.9232 8.70474 17.1326 8.91479 17.2783 9.16751C17.424 9.42023 17.5008 9.70675 17.501 9.99845C17.5013 10.2902 17.425 10.5768 17.2797 10.8298C17.1345 11.0828 16.9254 11.2932 16.6734 11.44L6.67335 17.2733C6.42007 17.4211 6.13227 17.4995 5.83901 17.5005C5.54576 17.5015 5.25743 17.4251 5.00315 17.279C4.74886 17.1329 4.53762 16.9223 4.39076 16.6685C4.24389 16.4147 4.1666 16.1266 4.16669 15.8333V4.16667Z" stroke="#00A63E" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          }
+          @case ('hold') {
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M15 2.5H12.5C12.0398 2.5 11.6667 2.8731 11.6667 3.33333V16.6667C11.6667 17.1269 12.0398 17.5 12.5 17.5H15C15.4603 17.5 15.8334 17.1269 15.8334 16.6667V3.33333C15.8334 2.8731 15.4603 2.5 15 2.5Z" stroke="#F54900" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M7.50002 2.5H5.00002C4.53978 2.5 4.16669 2.8731 4.16669 3.33333V16.6667C4.16669 17.1269 4.53978 17.5 5.00002 17.5H7.50002C7.96026 17.5 8.33335 17.1269 8.33335 16.6667V3.33333C8.33335 2.8731 7.96026 2.5 7.50002 2.5Z" stroke="#F54900" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          }
+        }
       }
       <p>{{data.metricInfo}}</p>
     </div>

@@ -31,6 +31,7 @@ export const PE_DESIGN_CRITICAL_CARDS_DATA =  [
 
 export const PE_DESIGN_INFLOW_DATA = [{
   iconRequired: true,
+  iconType:'notes',
   iconClass:'blue',
   metricInfo:'Total Inflow (This Week)',
   metricNote:'Avg: 75.2 files/day',
@@ -39,6 +40,7 @@ export const PE_DESIGN_INFLOW_DATA = [{
 },
 {
   iconRequired: true,
+  iconType:'notes',
   iconClass:'green',
   metricInfo:'Fresh Files',
   metricNote:'62.8% of total inflow',
@@ -47,6 +49,7 @@ export const PE_DESIGN_INFLOW_DATA = [{
 },
 {
   iconRequired: true,
+  iconType:'notes',
   iconClass:'red',
   metricInfo:'Revision Files',
   metricNote:'37.2% of total inflow',
