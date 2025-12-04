@@ -30,7 +30,7 @@ export const PE_DESIGN_CRITICAL_CARDS_DATA =  [
 ];
 
 
-export const PE_SECTION_HEADINGS = [
+export const PE_DESIGN_SECTION_HEADINGS = [
   {
     requiredDivider: true,
     requiredSectionIcon: true,

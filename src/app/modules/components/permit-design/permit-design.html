@@ -1,2 +1,5 @@
 <app-critical-card [tabType]="'pe-design'"></app-critical-card>
-<app-section-header  [tabType]="'pe-design'"></app-section-header>
+
+@for (section of peDesignSectionHeaderData; track $index) {
+  <app-section-header  [sectionDataObj]="section"></app-section-header>
+}
