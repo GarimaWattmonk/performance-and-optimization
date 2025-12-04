@@ -1,0 +1,146 @@
+.meric-card-container {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.metric-card {
+  display: flex;
+  padding: 24px 0 0 24px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 36px;
+  border-radius: 14px;
+  border: 0.8px solid rgba(0, 0, 0, 0.10);
+  background: #FFF;
+  margin-bottom: 16px;
+}
+
+.metric-card.without-note {
+  width: 388.958px;
+  /* height: 185.763px; */
+}
+
+.metric-info {
+  display: flex;
+  width: 217.063px;
+  height: 20px;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+
+  color: #0A0A0A;
+  font-family: Arimo;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.metric-info .svg-stroke-red{
+  color: #F54900;
+}
+
+.metric-info .svg-stroke-blue{
+  color: #155DFC;
+}
+
+.metric-info .svg-stroke-green{
+  color: #00A63E;
+}
+
+.value {
+  display: flex;
+  width: 217.063px;
+  padding: 0 150.063px 2.6px 0;
+  align-items: center;
+  color: #0A0A0A;
+  font-family: Arimo;
+  font-size: 30px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 36px;
+}
+
+.note {
+  color: #0A0A0A;
+  font-family: Arimo;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.state {
+  margin-top: 37px;
+  margin-bottom: 24px;
+  display: flex;
+  width: 339.181px;
+  height: 56.889px;
+  padding-top: 12.889px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  border-top: 0.889px solid rgba(0, 0, 0, 0.10);
+}
+
+.active-state {
+  display: flex;
+  height: 20px;
+  padding-right: 0;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap:4px;
+  color: #0A0A0A;
+  font-family: Arimo;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.state-time {
+  color: #0A0A0A;
+  font-family: Arimo;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.info {
+  display: flex;
+  width: 339.181px;
+  height: 33.764px;
+  padding: 8.889px 8.889px 0.889px 8.889px;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 4px;
+  margin-bottom: 24px;
+}
+
+.green-info {
+  border: 0.889px solid #B9F8CF;
+  background: #F0FDF4;
+}
+
+.orange-info {
+  border: 0.889px solid #FFB86A;
+  background: rgba(255, 255, 255, 0.70);
+}
+
+.tip-info {
+  color: #0A0A0A;
+  font-family: Arimo;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+}

@@ -1,0 +1,58 @@
+<div class="meric-card-container">
+  @for (data of metricData; track $index) {
+
+  <div class="metric-card without-note">
+    <div class="metric-info">
+      @if (data.iconRequired) {
+        <svg  class="svg-stroke-blue"
+        width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M5.00016 18.3334C4.55814 18.3334 4.13421 18.1578 3.82165 17.8453C3.50909 17.5327 3.3335 17.1088 3.3335 16.6668V3.33342C3.3335 2.89139 3.50909 2.46747 3.82165 2.15491C4.13421 1.84235 4.55814 1.66675 5.00016 1.66675H11.6668C11.9306 1.66632 12.1919 1.71809 12.4356 1.81906C12.6793 1.92003 12.9006 2.06822 13.0868 2.25508L16.0768 5.24508C16.2642 5.43134 16.4128 5.65287 16.5141 5.89689C16.6153 6.1409 16.6673 6.40256 16.6668 6.66675V16.6668C16.6668 17.1088 16.4912 17.5327 16.1787 17.8453C15.8661 18.1578 15.4422 18.3334 15.0002 18.3334H5.00016Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M11.6665 1.66675V5.83341C11.6665 6.05443 11.7543 6.26639 11.9106 6.42267C12.0669 6.57895 12.2788 6.66675 12.4998 6.66675H16.6665" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8.33317 7.5H6.6665" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M13.3332 10.8333H6.6665" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M13.3332 14.1667H6.6665" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      }
+      <p>{{data.metricInfo}}</p>
+    </div>
+    <span class="value">1043</span>
+    <span class="note">{{data.metricNote}}</span>
+
+    @if (data.stageTimeInfoRequired) {
+      <div class="state">
+        <div class="active-state">
+          <div class="label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M2.5 2.50005C2.49995 2.3241 2.54632 2.15125 2.63444 1.99895C2.72256 1.84665 2.8493 1.7203 3.00188 1.63265C3.15445 1.545 3.32744 1.49916 3.50339 1.49976C3.67935 1.50036 3.85203 1.54737 4.004 1.63605L10.0025 5.13505C10.1539 5.22289 10.2796 5.34892 10.367 5.50055C10.4544 5.65218 10.5005 5.8241 10.5006 5.99912C10.5008 6.17414 10.455 6.34614 10.3678 6.49792C10.2807 6.6497 10.1552 6.77595 10.004 6.86405L4.004 10.3641C3.85203 10.4527 3.67935 10.4997 3.50339 10.5003C3.32744 10.5009 3.15445 10.4551 3.00188 10.3675C2.8493 10.2798 2.72256 10.1535 2.63444 10.0012C2.54632 9.84886 2.49995 9.67601 2.5 9.50005V2.50005Z" stroke="#00A63E" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Active</span>
+          </div>
+          <span class="state-time">58.2 h</span>
+        </div>
+
+        <div class="active-state">
+          <div class="label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M9 1.5H7.5C7.22386 1.5 7 1.72386 7 2V10C7 10.2761 7.22386 10.5 7.5 10.5H9C9.27614 10.5 9.5 10.2761 9.5 10V2C9.5 1.72386 9.27614 1.5 9 1.5Z" stroke="#F54900" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4.5 1.5H3C2.72386 1.5 2.5 1.72386 2.5 2V10C2.5 10.2761 2.72386 10.5 3 10.5H4.5C4.77614 10.5 5 10.2761 5 10V2C5 1.72386 4.77614 1.5 4.5 1.5Z" stroke="#F54900" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Hold</span>
+          </div>
+          <span class="state-time">58.2 h</span>
+        </div>
+
+      </div>
+    }
+
+
+    @if (data.timingNoteReq) {
+      <div class="info green-info">
+        <span class="tip-info">{{data.timingNote}}</span>
+      </div>
+    }
+  </div>
+
+}
+</div>
+
+

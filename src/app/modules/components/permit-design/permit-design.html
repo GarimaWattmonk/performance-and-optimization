@@ -2,4 +2,9 @@
 
 @for (section of peDesignSectionHeaderData; track $index) {
   <app-section-header  [sectionDataObj]="section"></app-section-header>
+
+  @if (section.metricCompRequired) {
+    <app-metric-card [metricData]="section.metricData"></app-metric-card>
+  }
+
 }

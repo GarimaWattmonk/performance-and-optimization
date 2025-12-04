@@ -3,10 +3,12 @@ import { CriticalCard } from "../../../shared/components/critical-card/critical-
 import { MatDividerModule } from '@angular/material/divider';
 import { SectionHeader } from "../../../shared/components/section-header/section-header";
 import { PE_DESIGN_SECTION_HEADINGS } from './permit-design-constants';
+import { MetricCard } from '../../../shared/components/metric-card/metric-card';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-permit-design',
-  imports: [CriticalCard, MatDividerModule, SectionHeader],
+  imports: [CriticalCard, MatDividerModule, SectionHeader,MetricCard],
   templateUrl: './permit-design.html',
   styleUrl: './permit-design.css',
 })

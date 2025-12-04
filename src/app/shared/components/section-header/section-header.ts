@@ -9,7 +9,7 @@ import { Chart } from "../chart/chart";
 
 @Component({
   selector: 'app-section-header',
-  imports: [MatDividerModule, MatFormFieldModule, MatSelectModule, FormsModule, Chart],
+  imports: [MatDividerModule, MatFormFieldModule, MatSelectModule, FormsModule],
   templateUrl: './section-header.html',
   styleUrl: './section-header.css',
 })

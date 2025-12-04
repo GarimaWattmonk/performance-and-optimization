@@ -29,6 +29,83 @@ export const PE_DESIGN_CRITICAL_CARDS_DATA =  [
   }
 ];
 
+export const PE_DESIGN_INFLOW_DATA = [{
+  iconRequired: true,
+  iconClass:'blue',
+  metricInfo:'Total Inflow (This Week)',
+  metricNote:'Avg: 75.2 files/day',
+  stageTimeInfoRequired: false,
+  timingNoteReq: false
+},
+{
+  iconRequired: true,
+  iconClass:'green',
+  metricInfo:'Fresh Files',
+  metricNote:'62.8% of total inflow',
+  stageTimeInfoRequired: false,
+  timingNoteReq: false
+},
+{
+  iconRequired: true,
+  iconClass:'red',
+  metricInfo:'Revision Files',
+  metricNote:'37.2% of total inflow',
+  stageTimeInfoRequired: false,
+  timingNoteReq: false
+}
+]
+
+export const PE_DESIGN_REVISION_DATA = [{
+  iconRequired: false,
+  metricInfo:'Overall Total Revisions',
+  metricNote:'Across all design projects',
+  stageTimeInfoRequired: false,
+  timingNoteReq: false
+},
+{
+  iconRequired: false,
+  metricInfo:'Percentage of Revisions',
+  metricNote:'Design projects requiring revisions',
+  stageTimeInfoRequired: false,
+  timingNoteReq: false
+},
+{
+  iconRequired: false,
+  metricInfo:'Avg Revisions Per Design',
+  metricNote:'Revisions per design project',
+  stageTimeInfoRequired: false,
+  timingNoteReq: false
+}
+]
+
+
+export const PE_DESIGN_TIME_DATA = [{
+  iconRequired: true,
+  iconType:'timer',
+  metricInfo:'Total Time',
+  metricNote:'Average end-to-end time for new designss',
+  stageTimeInfoRequired: true,
+  timingNoteReq: false
+},
+{
+  iconRequired: true,
+  iconType:'play',
+  metricInfo:'Active Time',
+  metricNote:'80.3% of total time',
+  stageTimeInfoRequired: false,
+  timingNoteReq: true,
+  timingNote:'Time actively being worked on by designers and reviewers'
+},
+{
+  iconRequired: true,
+  iconType:'hold',
+  metricInfo:'Hold Time',
+  metricNote:'19.7% of total time',
+  stageTimeInfoRequired: false,
+  timingNoteReq: true,
+  timingNote:'⚠️ Time waiting/on hold - opportunity for improvement'
+}
+]
 
 export const PE_DESIGN_SECTION_HEADINGS = [
   {
@@ -38,7 +115,9 @@ export const PE_DESIGN_SECTION_HEADINGS = [
     sectionHeading: '📥 Design Inflow',
     filterRequired: false,
     stageTimingInfoRequired: false,
-    stage:''
+    stage:'',
+    metricCompRequired: true,
+    metricData: PE_DESIGN_INFLOW_DATA
   },
   {
     requiredDivider: false,
@@ -47,7 +126,8 @@ export const PE_DESIGN_SECTION_HEADINGS = [
     sectionHeading: '📊 Permit Design Turnaround Time',
     filterRequired: false,
     stageTimingInfoRequired: true,
-    stage:'Slowest Stage'
+    stage:'Slowest Stage',
+    metricCompRequired: false
   },
   {
     requiredDivider: false,
@@ -56,7 +136,9 @@ export const PE_DESIGN_SECTION_HEADINGS = [
     sectionHeading: '⏱️ Overall Completion Time (New to Delivered)',
     filterRequired: true,
     stageTimingInfoRequired: false,
-    stage:''
+    stage:'',
+    metricCompRequired: true,
+    metricData: PE_DESIGN_TIME_DATA
   },
   {
     requiredDivider: true,
@@ -65,6 +147,10 @@ export const PE_DESIGN_SECTION_HEADINGS = [
     sectionHeading: '📋 Design Plan Revisions Analysis',
     filterRequired: false,
     stageTimingInfoRequired: false,
-    stage:''
+    stage:'',
+    metricCompRequired: true,
+    metricData: PE_DESIGN_REVISION_DATA
   }
 ];
+
+
