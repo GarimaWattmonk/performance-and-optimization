@@ -5,10 +5,11 @@ import { SectionHeader } from "../../../shared/components/section-header/section
 import { PE_DESIGN_SECTION_HEADINGS } from './permit-design-constants';
 import { MetricCard } from '../../../shared/components/metric-card/metric-card';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { Chart } from '../../../shared/components/chart/chart';
 
 @Component({
   selector: 'app-permit-design',
-  imports: [CriticalCard, MatDividerModule, SectionHeader,MetricCard],
+  imports: [CriticalCard, MatDividerModule, SectionHeader,MetricCard,Chart],
   templateUrl: './permit-design.html',
   styleUrl: './permit-design.css',
 })
