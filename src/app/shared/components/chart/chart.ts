@@ -1,5 +1,4 @@
 import { Component, ElementRef, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
-import { NgIf } from '@angular/common';
 import { Chart as ChartJS, ChartConfiguration, registerables } from 'chart.js/auto';
 
 ChartJS.register(...registerables);
@@ -14,7 +13,7 @@ export type ChartKind =
 @Component({
   selector: 'app-chart',
   standalone: true,
-  imports: [NgIf],
+  imports: [],
   templateUrl: './chart.html',
   styleUrl: './chart.css',
 })
