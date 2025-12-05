@@ -1,4 +1,3 @@
-/* Card shell similar to the Figma tiles */
 .chart-card {
   display: flex;
   flex-direction: column;

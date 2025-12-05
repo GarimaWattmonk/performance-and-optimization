@@ -14,7 +14,7 @@ export type ChartKind =
 @Component({
   selector: 'app-chart',
   standalone: true,
-  imports: [],
+  imports: [NgIf],
   templateUrl: './chart.html',
   styleUrl: './chart.css',
 })
@@ -26,6 +26,9 @@ export class Chart implements OnInit, OnChanges, OnDestroy {
 
   /** Month label coming from filters; if null/empty -> show last 7 days from today */
   @Input() selectedMonth: string | null = null;
+
+  /** Optional time filter from sidebar (e.g. 'past-90', 'this-week', etc.) */
+  @Input() timeFilter: 'this-week' | 'last-4-weeks' | 'past-90' | null = null;
 
   /** Optional title shown above chart */
   @Input() title = '';
@@ -257,9 +260,16 @@ export class Chart implements OnInit, OnChanges, OnDestroy {
         scales: {
           x: {
             stacked: true,
-            display: false,
             min: 0,
-            suggestedMax: 35,
+            max: datasets.length, // one unit per week block
+            ticks: {
+              callback: (value, idx, ticks) => {
+                if (idx === 0) return '4 Weeks Ago';
+                if (idx === ticks.length - 1) return 'Current Week';
+                return '';
+              },
+            },
+            grid: { display: false },
           },
           y: {
             stacked: true,
@@ -414,35 +424,51 @@ export class Chart implements OnInit, OnChanges, OnDestroy {
   }
 
   private getStageTrendData() {
-    // Three rows, each with 5 weeks as stacked segments to mimic the blocks
-    const labels = ['Hold Time', 'In Stamping', 'New'];
-    const baseGrey = '#9CA3AF';
-    const baseRed = '#F87171';
+    const labels = ['New', 'In Designing', 'Designing Completed', 'In Review', 'Hold Time'];
 
-    // Each dataset represents one week; values are small to keep visual blocks
-    const weeks = [
-      { label: 'W1', data: [6, 6, 6], color: baseGrey },
-      { label: 'W2', data: [6, 6, 6], color: baseGrey },
-      { label: 'W3', data: [6, 6, 6], color: baseGrey },
-      { label: 'W4', data: [6, 6, 6], color: baseGrey },
-      { label: 'W5', data: [6, 6, 6], color: baseGrey },
+    // Determine how many week blocks to render based on filter
+    const blocks =
+      this.timeFilter === 'this-week'
+        ? 2 // current + last week
+        : this.timeFilter === 'past-90'
+          ? 6 // more history
+          : 5; // default 4 weeks ago .. current week
+
+    // Base palettes
+    const stableColor = '#9CA3AF';
+    const improvingColor = '#22C55E';
+    const slowerColor = '#F87171';
+
+    // Mock performance per stage per week (0=oldest, last=current)
+    const stagePerf: Array<Array<'stable' | 'slower' | 'improving'>> = [
+      // New
+      ['stable', 'stable', 'stable', 'stable', 'stable', 'stable'],
+      // In Designing
+      ['stable', 'slower', 'slower', 'slower', 'slower', 'slower'],
+      // Designing Completed
+      ['improving', 'improving', 'improving', 'improving', 'improving', 'improving'],
+      // In Review
+      ['stable', 'stable', 'stable', 'stable', 'stable', 'stable'],
+      // Hold Time
+      ['slower', 'slower', 'slower', 'slower', 'slower', 'slower'],
     ];
 
-    // Make In Stamping and Hold Time trend red (getting slower)
-    weeks.forEach((w, idx) => {
-      if (idx >= 2) {
-        w.color = baseRed;
-      }
+    const datasets = Array.from({ length: blocks }).map((_, weekIdx) => {
+      const colorForStage = stagePerf.map((perf) => {
+        const val = perf[perf.length - blocks + weekIdx]; // pick trailing blocks
+        if (val === 'improving') return improvingColor;
+        if (val === 'slower') return slowerColor;
+        return stableColor;
+      });
+      return {
+        label: `W${weekIdx + 1}`,
+        data: Array(labels.length).fill(1), // equal block widths
+        backgroundColor: colorForStage,
+        borderRadius: 6,
+        barThickness: 18,
+        stack: 'trend',
+      };
     });
-
-    const datasets = weeks.map((w) => ({
-      label: w.label,
-      data: w.data,
-      backgroundColor: w.color,
-      borderRadius: 4,
-      barThickness: 16,
-      stack: 'trend',
-    }));
 
     return { labels, datasets };
   }
