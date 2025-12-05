@@ -4,19 +4,24 @@ import { Chart as ChartJS, ChartConfiguration, registerables } from 'chart.js/au
 
 ChartJS.register(...registerables);
 
-export type ChartKind = 'daily-inflow' | 'client-bar';
+export type ChartKind =
+  | 'daily-inflow'
+  | 'client-bar'
+  | 'avg-time-stage'
+  | 'stage-trend'
+  | 'active-hold-line';
 
 @Component({
   selector: 'app-chart',
   standalone: true,
-  imports: [],
+  imports: [NgIf],
   templateUrl: './chart.html',
   styleUrl: './chart.css',
 })
 export class Chart implements OnInit, OnChanges, OnDestroy {
   @ViewChild('chartCanvas', { static: true }) chartCanvas!: ElementRef<HTMLCanvasElement>;
 
-  /** Which chart to render: daily inflow trend or client bar chart */
+  /** Which chart to render */
   @Input({ required: true }) type: ChartKind = 'daily-inflow';
 
   /** Month label coming from filters; if null/empty -> show last 7 days from today */
@@ -56,6 +61,12 @@ export class Chart implements OnInit, OnChanges, OnDestroy {
       this.chart = new ChartJS(this.chartCanvas.nativeElement, this.buildDailyInflowConfig());
     } else if (this.type === 'client-bar') {
       this.chart = new ChartJS(this.chartCanvas.nativeElement, this.buildClientBarConfig());
+    } else if (this.type === 'avg-time-stage') {
+      this.chart = new ChartJS(this.chartCanvas.nativeElement, this.buildAvgTimePerStageConfig());
+    } else if (this.type === 'stage-trend') {
+      this.chart = new ChartJS(this.chartCanvas.nativeElement, this.buildStageTrendConfig());
+    } else if (this.type === 'active-hold-line') {
+      this.chart = new ChartJS(this.chartCanvas.nativeElement, this.buildActiveHoldLineConfig());
     }
   }
 
@@ -102,12 +113,21 @@ export class Chart implements OnInit, OnChanges, OnDestroy {
             stacked: true,
             min: 0,
             title: { display: true, text: 'Files' },
-            ticks: { stepSize: 5 },
+            ticks: {
+              stepSize: 5,
+              callback: (val) => val as number,
+            },
             grid: { color: '#E5E7EB' },
           },
           x: {
             stacked: true,
-            grid: { display: false },
+            offset: false, // start flush to y-axis
+            grid: { color: '#F3F4F6' },
+            ticks: {
+              autoSkip: false,
+              maxRotation: 0,
+              align: 'center',
+            },
           },
         },
         plugins: {
@@ -178,6 +198,170 @@ export class Chart implements OnInit, OnChanges, OnDestroy {
   }
 
   /**
+   * AVG TIME PER STAGE (horizontal bar)
+   */
+  private buildAvgTimePerStageConfig(): ChartConfiguration<'bar'> {
+    const { labels, values, colors } = this.getAvgTimePerStageData();
+    return {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'Hours',
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 8,
+            barThickness: 22,
+          },
+        ],
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            min: 0,
+            suggestedMax: 32,
+            title: { display: true, text: 'Hours' },
+            grid: { color: '#E5E7EB' },
+            ticks: {
+              stepSize: 4,
+            },
+          },
+          y: {
+            grid: { display: false },
+          },
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: { mode: 'index', intersect: false },
+        },
+      },
+    };
+  }
+
+  /**
+   * GETTING BETTER OR WORSE (small stacked bars per stage, 5 weeks)
+   */
+  private buildStageTrendConfig(): ChartConfiguration<'bar'> {
+    const { labels, datasets } = this.getStageTrendData();
+    return {
+      type: 'bar',
+      data: { labels, datasets },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            stacked: true,
+            display: false,
+            min: 0,
+            suggestedMax: 35,
+          },
+          y: {
+            stacked: true,
+            grid: { display: false },
+          },
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: { enabled: false },
+        },
+      },
+    };
+  }
+
+  /**
+   * ACTIVE vs HOLD vs TOTAL TIME trend (multi-line)
+   */
+  private buildActiveHoldLineConfig(): ChartConfiguration<'line'> {
+    const { labels, active, hold, total } = this.getActiveHoldData();
+    return {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'Active Time',
+            data: active,
+            tension: 0.35,
+            fill: false,
+            borderColor: '#2563EB',
+            backgroundColor: '#2563EB',
+            borderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            pointBackgroundColor: '#ffffff',
+            pointBorderColor: '#2563EB',
+            pointHoverBackgroundColor: '#2563EB',
+          },
+          {
+            label: 'Hold Time',
+            data: hold,
+            tension: 0.35,
+            fill: false,
+            borderColor: '#F59E0B',
+            backgroundColor: '#F59E0B',
+            borderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            pointBackgroundColor: '#ffffff',
+            pointBorderColor: '#F59E0B',
+            pointHoverBackgroundColor: '#F59E0B',
+          },
+          {
+            label: 'Total Time',
+            data: total,
+            tension: 0.35,
+            fill: false,
+            borderColor: '#0EA5E9',
+            backgroundColor: '#0EA5E9',
+            borderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            pointBackgroundColor: '#ffffff',
+            pointBorderColor: '#0EA5E9',
+            pointHoverBackgroundColor: '#0EA5E9',
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            min: 0,
+            max: 100,
+            title: { display: true, text: 'Hours' },
+            ticks: { stepSize: 10 },
+            grid: { color: '#E5E7EB' },
+          },
+          x: {
+            offset: false, // keep x-axis aligned to y-axis
+            grid: { color: '#F3F4F6' },
+            ticks: {
+              autoSkip: false,
+              maxRotation: 0,
+              align: 'center',
+            },
+          },
+        },
+        plugins: {
+          legend: {
+            display: true,
+            position: 'bottom',
+            labels: { usePointStyle: true, boxWidth: 10, boxHeight: 10 },
+          },
+          tooltip: { mode: 'index', intersect: false },
+        },
+      },
+    };
+  }
+
+  /**
    * Mock data helpers
    */
   private getDailyInflowData() {
@@ -220,6 +404,58 @@ export class Chart implements OnInit, OnChanges, OnDestroy {
     const fresh = [102, 88, 92, 74, 58];
     const restamp = [50, 34, 28, 40, 26];
     return { labels, fresh, restamp };
+  }
+
+  private getAvgTimePerStageData() {
+    const labels = ['New', 'In Stamping', 'Hold Time'];
+    const values = [4.2, 28.5, 14.3];
+    const colors = ['#3B82F6', '#8B5CF6', '#F59E0B'];
+    return { labels, values, colors };
+  }
+
+  private getStageTrendData() {
+    // Three rows, each with 5 weeks as stacked segments to mimic the blocks
+    const labels = ['Hold Time', 'In Stamping', 'New'];
+    const baseGrey = '#9CA3AF';
+    const baseRed = '#F87171';
+
+    // Each dataset represents one week; values are small to keep visual blocks
+    const weeks = [
+      { label: 'W1', data: [6, 6, 6], color: baseGrey },
+      { label: 'W2', data: [6, 6, 6], color: baseGrey },
+      { label: 'W3', data: [6, 6, 6], color: baseGrey },
+      { label: 'W4', data: [6, 6, 6], color: baseGrey },
+      { label: 'W5', data: [6, 6, 6], color: baseGrey },
+    ];
+
+    // Make In Stamping and Hold Time trend red (getting slower)
+    weeks.forEach((w, idx) => {
+      if (idx >= 2) {
+        w.color = baseRed;
+      }
+    });
+
+    const datasets = weeks.map((w) => ({
+      label: w.label,
+      data: w.data,
+      backgroundColor: w.color,
+      borderRadius: 4,
+      barThickness: 16,
+      stack: 'trend',
+    }));
+
+    return { labels, datasets };
+  }
+
+  private getActiveHoldData() {
+    const labels = [
+      'Nov 4', 'Nov 5', 'Nov 6', 'Nov 7', 'Nov 8', 'Nov 9', 'Nov 10',
+      'Nov 11', 'Nov 12', 'Nov 13', 'Nov 14', 'Nov 15', 'Nov 16', 'Nov 17',
+    ];
+    const active = [70, 72, 71, 74, 70, 72, 75, 73, 72, 73, 75, 71, 74, 73];
+    const hold = [14, 14.5, 14.2, 14.8, 14.3, 14.6, 15, 14.7, 14.9, 15.1, 15.0, 14.8, 15.2, 15.1];
+    const total = active.map((v, i) => Math.round(v + hold[i]));
+    return { labels, active, hold, total };
   }
 
   private formatShortDate(d: Date) {

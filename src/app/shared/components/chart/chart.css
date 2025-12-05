@@ -46,11 +46,16 @@
 .dot.green { background: #10B981; }
 .dot.orange { background: #F97316; }
 .dot.amber { background: #F59E0B; }
+.dot.blue { background: #3B82F6; }
+.dot.grey { background: #9CA3AF; }
+.dot.red { background: #F87171; }
+.dot.sky { background: #0EA5E9; }
+.dot.sky { background: #0EA5E9; }
 
 .chart-canvas-wrapper {
   position: relative;
   width: 100%;
-  height: 320px;
+  height: 360px;
 }
 
 canvas {
