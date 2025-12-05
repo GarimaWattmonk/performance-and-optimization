@@ -14,7 +14,7 @@ export type ChartKind =
 @Component({
   selector: 'app-chart',
   standalone: true,
-  imports: [NgIf],
+  imports: [],
   templateUrl: './chart.html',
   styleUrl: './chart.css',
 })
