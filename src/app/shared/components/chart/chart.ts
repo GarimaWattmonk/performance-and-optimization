@@ -8,7 +8,8 @@ export type ChartKind =
   | 'client-bar'
   | 'avg-time-stage'
   | 'stage-trend'
-  | 'active-hold-line';
+  | 'active-hold-line'
+  | 'top-clients';
 
 @Component({
   selector: 'app-chart',
@@ -69,6 +70,8 @@ export class Chart implements OnInit, OnChanges, OnDestroy {
       this.chart = new ChartJS(this.chartCanvas.nativeElement, this.buildStageTrendConfig());
     } else if (this.type === 'active-hold-line') {
       this.chart = new ChartJS(this.chartCanvas.nativeElement, this.buildActiveHoldLineConfig());
+    } else if (this.type === 'top-clients') {
+      this.chart = new ChartJS(this.chartCanvas.nativeElement, this.buildClientBarConfig());
     }
   }
 
