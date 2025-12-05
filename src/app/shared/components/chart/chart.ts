@@ -1,5 +1,5 @@
 import { Component, ElementRef, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
-import { Chart as ChartJS, ChartConfiguration, registerables } from 'chart.js/auto';
+import { Chart as ChartJS, ChartConfiguration, registerables,  } from 'chart.js/auto';
 
 ChartJS.register(...registerables);
 
