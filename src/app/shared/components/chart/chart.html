@@ -1,0 +1,22 @@
+<div class="chart-card">
+  <div class="chart-title-row">
+    <h3>{{ title }}</h3>
+    @if (type === 'daily-inflow') {
+      <div class="legend-inline">
+        <span class="dot green"></span> Fresh Files
+        <span class="dot orange"></span> Restamping Files
+      </div>
+    }
+    @if (type === 'client-bar') {
+      <div class="legend-inline">
+        <span class="dot green"></span> Fresh Files
+        <span class="dot amber"></span> Restamping Files
+      </div>
+    }
+  </div>
+
+  <div class="chart-canvas-wrapper">
+    <canvas #chartCanvas></canvas>
+  </div>
+</div>
+
