@@ -18,6 +18,7 @@
             [note]="chart.chartNote"
             [selectedMonth]="selectedMonth">
           </app-chart>
+
         } @else {
           <app-state-timer-card [ngClass]="chart.chartStyle === '2-in-a-row'? 'chart-tile' : 'chart-tile full-span'"
             [title]="chart.heading"
