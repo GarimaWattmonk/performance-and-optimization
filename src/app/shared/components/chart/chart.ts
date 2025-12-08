@@ -34,6 +34,8 @@ export class Chart implements OnInit, OnChanges, OnDestroy {
   /** Optional title shown above chart */
   @Input() title = '';
 
+  @Input() note = '';
+
   chart?: ChartJS;
 
   ngOnInit(): void {

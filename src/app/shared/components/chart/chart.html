@@ -50,8 +50,10 @@
      <canvas #chartCanvas></canvas>
    </div>
 
-   <div class="chart-footer-note blue-footer-note">
-    <label>💡 <b>Insight:</b> Average daily inflow is 75.2 files: 63% fresh, 37% revisions.</label>
-    <!-- 📊 Analysis: -->
-   </div>
+   @if (note) {
+    <div class="chart-footer-note blue-footer-note">
+      <label>💡 <b>Insight:</b> Average daily inflow is 75.2 files: 63% fresh, 37% revisions.</label>
+      <!-- 📊 Analysis: -->
+    </div>
+   }
  </div>

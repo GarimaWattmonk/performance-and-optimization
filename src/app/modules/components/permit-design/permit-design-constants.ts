@@ -184,7 +184,7 @@ export const PE_DESIGN_SECTION_HEADINGS = [
     },
     {
       chartIconReq: false,
-      chartRequired: true,
+      chartRequired: false,
       chartStyle: '2-in-a-row',
       heading:'Is It Getting Better or Worse?',
       insightsRequired:false,

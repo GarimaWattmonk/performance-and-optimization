@@ -14,9 +14,15 @@
         @if (chart.chartRequired){
           <app-chart [ngClass]="chart.chartStyle === '2-in-a-row'? 'chart-tile' : 'chart-tile full-span'"
             [type]="chart.chartType"
-           [title]="chart.heading"
+            [title]="chart.heading"
+            [note]="chart.chartNote"
             [selectedMonth]="selectedMonth">
           </app-chart>
+        } @else {
+          <app-state-timer-card [ngClass]="chart.chartStyle === '2-in-a-row'? 'chart-tile' : 'chart-tile full-span'"
+            [title]="chart.heading"
+            [note]="chart.chartNote">
+          </app-state-timer-card>
         }
       }
 

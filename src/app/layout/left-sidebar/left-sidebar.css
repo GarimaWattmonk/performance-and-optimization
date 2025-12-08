@@ -30,6 +30,45 @@
   font-style: normal;
 }
 
+.filter-button {
+  display: flex;
+  justify-content: space-between;
+  white-space: nowrap;
+  gap:10px
+}
+
+.apply-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 1px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: Arimo;
+  font-style: normal;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+
+.clear-btn {
+  background: #e5e7eb;
+  color: #111;
+  border: none;
+  padding: 1px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: Arimo;
+  font-style: normal;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.apply-btn:hover,
+.clear-btn:hover {
+  opacity: 0.85;
+}
+
 .filter-block {
   display: flex;
   flex-direction: column;

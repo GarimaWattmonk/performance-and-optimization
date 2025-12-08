@@ -6,11 +6,12 @@ import { PE_DESIGN_SECTION_HEADINGS } from './permit-design-constants';
 import { MetricCard } from '../../../shared/components/metric-card/metric-card';
 import { Chart } from '../../../shared/components/chart/chart';
 import { CommonModule } from '@angular/common';
+import { StateTimerCard } from '../../../shared/components/state-timer-card/state-timer-card';
 
 
 @Component({
   selector: 'app-permit-design',
-  imports: [CriticalCard, MatDividerModule, SectionHeader, MetricCard, Chart, CommonModule],
+  imports: [CriticalCard, MatDividerModule, SectionHeader, MetricCard, Chart, CommonModule, StateTimerCard],
   templateUrl: './permit-design.html',
   styleUrl: './permit-design.css',
 })

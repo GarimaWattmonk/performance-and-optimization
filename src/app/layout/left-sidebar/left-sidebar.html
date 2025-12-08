@@ -1,11 +1,15 @@
 <div class="sidebar-container">
 
   <div class="sidebar-section-title">
-    Overall Filters
+    Filters
+    <div class="filter-button">
+      <button class="apply-btn">Apply Filters</button>
+      <button class="clear-btn"> Clear Filters</button>
+    </div>
   </div>
 
   <!-- Department filter -->
-  <div class="filter-block">
+  <!-- <div class="filter-block">
     <div class="filter-title icon-row" (click)="toggleDropdown('company')">
       <svg class="icon" viewBox="0 0 20 20" fill="none">
         <path d="M8.33301 10H11.6663" stroke="#4A5565" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
@@ -22,7 +26,7 @@
       <label><input type="checkbox">{{dept}}</label>
      }
     }
-  </div>
+  </div> -->
 
   <!-- Quick ranges -->
   <div class="filter-block">
@@ -60,14 +64,14 @@
     </div>
 
     <div class="date-field">
-      <label>Start Date</label>
+      <label>End Date</label>
       <input type="date" value="2025-10-01">
     </div>
   </div>
 
 
   <!-- Year range -->
-  <div class="filter-block">
+  <!-- <div class="filter-block">
     <div class="filter-title icon-row" (click)="toggleDropdown('year')">
       <svg class="icon" viewBox="0 0 20 20" fill="none">
         <path d="M6.66699 1.66602V4.99935" stroke="#4A5565" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
@@ -86,10 +90,10 @@
         }
       </div>
     }
-  </div>
+  </div> -->
 
   <!-- Months filter -->
-  <div class="filter-block">
+  <!-- <div class="filter-block">
     <div class="filter-title icon-row" (click)="toggleDropdown('month')">
       <svg class="icon" viewBox="0 0 20 20" fill="none">
         <path d="M6.66699 1.66602V4.99935" stroke="#4A5565" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
@@ -105,7 +109,7 @@
         <label><input type="checkbox">{{month}}</label>
       }
     }
-  </div>
+  </div> -->
 
   <!-- States filter -->
   <div class="filter-block">
