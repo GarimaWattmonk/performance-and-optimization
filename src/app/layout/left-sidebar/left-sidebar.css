@@ -4,8 +4,9 @@
   flex-direction: column;
   width: 288px;
   max-height: 100vh;
-  overflow-y: auto;
-  overflow-x: hidden;
+  /* overflow-y: auto; */
+  /* overflow-x: hidden; */
+  overflow: hidden;
   padding: 24px;
   gap: 24px;
   flex-shrink: 0;
@@ -28,6 +29,16 @@
   line-height: 24px;
   font-family: Arimo;
   font-style: normal;
+}
+
+.sidebar-content {
+  overflow-y: auto;
+  overflow-x: hidden;
+  gap: 24px;
+  display: flex;
+  flex-direction: column;
+  padding-right: 4px;
+
 }
 
 .filter-button {
