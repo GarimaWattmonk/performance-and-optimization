@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
 import { Chart as ChartJS, ChartConfiguration, registerables,  } from 'chart.js/auto';
 
 ChartJS.register(...registerables);
@@ -17,6 +17,7 @@ export type ChartKind =
   imports: [],
   templateUrl: './chart.html',
   styleUrl: './chart.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Chart implements OnInit, OnChanges, OnDestroy {
   @ViewChild('chartCanvas', { static: true }) chartCanvas!: ElementRef<HTMLCanvasElement>;
@@ -120,7 +121,7 @@ export class Chart implements OnInit, OnChanges, OnDestroy {
             title: { display: true, text: 'Files' },
             ticks: {
               stepSize: 5,
-              callback: (val) => val as number,
+              callback: (val: any) => val as number,
             },
             grid: { color: '#E5E7EB' },
           },
@@ -143,6 +144,8 @@ export class Chart implements OnInit, OnChanges, OnDestroy {
           },
           tooltip: { mode: 'index', intersect: false },
         },
+
+
       },
     };
   }
@@ -265,7 +268,7 @@ export class Chart implements OnInit, OnChanges, OnDestroy {
             min: 0,
             max: datasets.length, // one unit per week block
             ticks: {
-              callback: (value, idx, ticks) => {
+              callback: (value: any, idx: number, ticks: string | any[]) => {
                 if (idx === 0) return '4 Weeks Ago';
                 if (idx === ticks.length - 1) return 'Current Week';
                 return '';

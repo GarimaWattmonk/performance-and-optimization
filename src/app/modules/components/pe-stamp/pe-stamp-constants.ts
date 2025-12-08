@@ -1,3 +1,26 @@
+import { ChartKind } from "../../../shared/components/chart/chart";
+export interface SectionConfig {
+  requiredDivider: boolean;
+  requiredSectionIcon: boolean;
+  sectionIconType: string;
+  sectionHeading: string;
+  filterRequired: boolean;
+  stageTimingInfoRequired: boolean;
+  stage: string;
+  metricCompRequired: boolean;
+  metricData?: any;
+  chartsData: ChartItem[];
+}
+export interface ChartItem {
+  chartIconReq: boolean;
+  chartRequired: boolean;
+  chartStyle: '2-in-a-row' | 'full-span';
+  heading: string;
+  insightsRequired: boolean;
+  chartNote: string;
+  chartType: ChartKind;
+}
+
 export const PE_STAMP_CRITICAL_CARDS_DATA =  [
   { cardHeading: 'PE Stamp SLA Violations',
     cardHeadIconType: 'timer',
@@ -119,7 +142,25 @@ export const PE_STAMP_SECTION_HEADINGS = [
     stageTimingInfoRequired: false,
     stage:'',
     metricCompRequired: true,
-    metricData: PE_STAMP_INFLOW_DATA
+    metricData: PE_STAMP_INFLOW_DATA,
+    chartsData: [{
+      chartIconReq: false,
+      chartRequired: true,
+      chartStyle: '2-in-a-row',
+      heading:'Daily Inflow Trend',
+      insightsRequired:true,
+      chartNote:'💡 Insight: Average daily inflow is 40.0 files with 34% being restamps.',
+      chartType:'daily-inflow'
+    },
+    {
+      chartIconReq: true,
+      chartRequired: true,
+      chartStyle: '2-in-a-row',
+      heading:'Top 5 Clients by Inflow',
+      insightsRequired:true,
+      chartNote:'💡 Insight: Grocery Chain leads with 152 total files (102 fresh, 50 restamps).',
+      chartType:'client-bar'
+    }]
   },
   {
     requiredDivider: false,
@@ -129,7 +170,25 @@ export const PE_STAMP_SECTION_HEADINGS = [
     filterRequired: true,
     stageTimingInfoRequired: true,
     stage:'Slowest Stage',
-    metricCompRequired: false
+    metricCompRequired: false,
+    chartsData:[{
+      chartIconReq: false,
+      chartRequired: true,
+      chartStyle: '2-in-a-row',
+      heading:'Average Time Per Stage',
+      insightsRequired:true,
+      chartNote:'📊 Analysis: "In Stamping" is taking 28.5 hours on average (target: 24h), 18.8% over target.',
+      chartType:'avg-time-stage'
+    },
+    {
+      chartIconReq: false,
+      chartRequired: false,
+      chartStyle: '2-in-a-row',
+      heading:'Is It Getting Better or Worse?',
+      insightsRequired:false,
+      chartNote:'',
+      chartType:'stage-trend'
+    }]
   },
   {
     requiredDivider: false,
@@ -140,7 +199,16 @@ export const PE_STAMP_SECTION_HEADINGS = [
     stageTimingInfoRequired: false,
     stage:'',
     metricCompRequired: true,
-    metricData: PE_STAMP_TIME_DATA
+    metricData: PE_STAMP_TIME_DATA,
+    chartsData:[{
+      chartIconReq: false,
+      chartRequired: true,
+      chartStyle: 'full-span',
+      heading:'Daily Trend: Active vs Hold Time',
+      insightsRequired:true,
+      chartNote:'💡 Insight: Hold time represents periods when stamps are waiting for action. Reducing hold time from 14.3h could significantly improve overall completion time.',
+      chartType:'active-hold-line'
+    }]
   },
   {
     requiredDivider: true,
@@ -151,7 +219,16 @@ export const PE_STAMP_SECTION_HEADINGS = [
     stageTimingInfoRequired: false,
     stage:'',
     metricCompRequired: true,
-    metricData: PE_STAMP_REVISION_DATA
+    metricData: PE_STAMP_REVISION_DATA,
+    chartsData:[{
+      chartIconReq: false,
+      chartRequired: true,
+      chartStyle: 'full-span',
+      heading:'📊 Top 5 Clients by Total Revisions',
+      insightsRequired:true,
+      chartNote:'💡Insight: Fashion Boutique has the highest total revisions (158) with 89% revision rate. Focus on improving requirements gathering and initial design accuracy.',
+      chartType:'top-clients'
+    }]
   }
-];
+] satisfies SectionConfig[];
 

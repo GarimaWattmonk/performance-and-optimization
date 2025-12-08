@@ -6,5 +6,22 @@
   @if (section.metricCompRequired) {
     <app-metric-card [metricData]="section.metricData"></app-metric-card>
   }
+
+  @if(section.chartsData) {
+    <div class="work-orders-grid">
+
+      @for (chart of section.chartsData; track $index) {
+        @if (chart.chartRequired){
+          <app-chart [ngClass]="chart.chartStyle === '2-in-a-row'? 'chart-tile' : 'chart-tile full-span'"
+            [type]="chart.chartType"
+           [title]="chart.heading"
+            [selectedMonth]="selectedMonth">
+          </app-chart>
+        }
+      }
+
+    </div>
+  }
+
 }
 

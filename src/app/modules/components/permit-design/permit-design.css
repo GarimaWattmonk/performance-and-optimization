@@ -1,1 +1,15 @@
 
+.work-orders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.chart-tile {
+  min-height: 360px;
+}
+
+.chart-tile.full-span {
+  grid-column: 1 / -1;
+}
