@@ -29,6 +29,10 @@ export class LeftSidebar {
   dateError: boolean = false;
   customStartDate!: string;
   customEndDate!: string;
+  filtersMap: any = {
+    state: [],
+    client: []
+  };
 
   toggleDropdown(typeOfDropdown:any) {
     this.dropDowns.update(d => ({
@@ -99,10 +103,27 @@ export class LeftSidebar {
     this.dateError = endDate < startDate;
   }
 
+  onSelect(item:string, event:any, type:string) {
+    const list = this.filtersMap[type];
+    if (event.target.checked) {
+      list.push(item);
+    } else {
+      this.filtersMap[type] = list.filter((el: string) => el !== item);
+    }
+  }
+
+  applyFilter() {
+    console.log('start, end date',this.quickFilterDateObj);
+    console.log('statefilter',this.filtersMap.state);
+    console.log('clientfilter',this.filtersMap.client);
+  }
+
   clearAllFilters() {
     this.quickFilterDateObj = {};
     this.customEndDate = '';
     this.customStartDate = '';
     this.selectedQuickFilter = '';
+    this.filtersMap.state = [];
+    this.filtersMap.client = [];
   }
 }
