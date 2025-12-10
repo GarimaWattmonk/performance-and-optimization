@@ -42,7 +42,7 @@
       </div>
       <div class="chip-row">
         @for(week of weekFilterList; track $index) {
-          <button class="filter-btn" (click)="quickFilters(week.value)" [ngClass]="{'active':selectedQuickFilter === week.value}">{{week.label}}</button>
+          <button class="filter-btn" (click)="quickFilters(week.value)" [ngClass]="{'active':filtersMap.selectedQuickFilter && filtersMap.selectedQuickFilter === week.value}">{{week.label}}</button>
         }
       </div>
     </div>
@@ -61,12 +61,12 @@
 
       <div class="date-field">
         <label>Start Date</label>
-        <input type="date" [value]="customStartDate" [(ngModel)]="customStartDate" (change)="validateCustomDates()">
+        <input type="date" [value]="filtersMap.customStartDate" [(ngModel)]="filtersMap.customStartDate" (change)="validateCustomDates()">
       </div>
 
       <div class="date-field">
         <label>End Date</label>
-        <input type="date" [value]="customEndDate" [(ngModel)]="customEndDate" (change)="validateCustomDates()">
+        <input type="date" [value]="filtersMap.customEndDate" [(ngModel)]="filtersMap.customEndDate" (change)="validateCustomDates()">
       </div>
 
       @if (dateError) {
@@ -132,7 +132,7 @@
       @if(dropDowns().state) {
         <div class="dropdown state-dropdown">
           @for(state of stateList; track $index) {
-            <label class="dropdown-option"><input type="checkbox" [value]="state" [checked]="this.filtersMap.state.includes(state)" (change)="onSelect(state,$event,'state')">{{state}}</label>
+            <label class="dropdown-option"><input type="checkbox" [value]="state" [checked]="this.filtersMap.states && this.filtersMap.states.includes(state)" (change)="onSelect(state,$event,'states')">{{state}}</label>
           }
         </div>
       }
@@ -152,7 +152,7 @@
       </div>
       @if(dropDowns().client) {
         @for(client of clientList; track $index) {
-          <label><input type="checkbox" [value]="client" [checked]="this.filtersMap.client.includes(client)" (change)="onSelect(client,$event,'client')">{{client}}</label>
+          <label><input type="checkbox" [value]="client" [checked]="this.filtersMap.clients && this.filtersMap.clients.includes(client)" (change)="onSelect(client,$event,'clients')">{{client}}</label>
         }
       }
     </div>

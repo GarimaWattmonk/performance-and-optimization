@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { CLIENTS, DEPARTMENTS, MONTHS, STATES, YEARS, WEEK_WISE_FILTER } from '../../core/constants';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { FilterService } from '../../core/services/filter-service';
 @Component({
   selector: 'app-left-sidebar',
   imports: [FormsModule, CommonModule],
@@ -9,6 +10,7 @@ import { CommonModule } from '@angular/common';
   styleUrl: './left-sidebar.css',
 })
 export class LeftSidebar {
+  filterLocalKey: string = '';
   depatments = DEPARTMENTS;
   monthList = MONTHS;
   stateList = STATES;
@@ -23,16 +25,13 @@ export class LeftSidebar {
     client: false
   });
 
-  quickFilterDateObj: any = {};
-  selectedQuickFilter!: String;
-
   dateError: boolean = false;
-  customStartDate!: string;
-  customEndDate!: string;
-  filtersMap: any = {
-    state: [],
-    client: []
-  };
+  filtersMap: any;
+
+  constructor(private filterService:FilterService) {
+    this.filtersMap = this.filterService.filtersMap;
+    this.filterLocalKey = this.filterService.LS_FILTER_KEY;
+  }
 
   toggleDropdown(typeOfDropdown:any) {
     this.dropDowns.update(d => ({
@@ -42,7 +41,7 @@ export class LeftSidebar {
   }
 
   quickFilters(quickFilterType:String) {
-    this.selectedQuickFilter = quickFilterType;
+    this.filtersMap.selectedQuickFilter = quickFilterType;
     let result;
 
     switch(quickFilterType) {
@@ -63,7 +62,7 @@ export class LeftSidebar {
     }
 
     console.log('quick filter result',result)
-    this.quickFilterDateObj = {...result};
+    this.filtersMap.quickFilter = result;
   }
 
   getWeekRangeDate(weekAgo:number) {
@@ -94,12 +93,12 @@ export class LeftSidebar {
   }
 
   validateCustomDates() {
-    if (!this.customStartDate || !this.customEndDate) {
+    if (!this.filtersMap.customStartDate || !this.filtersMap.customEndDate) {
       this.dateError = false;
     }
 
-    const startDate = new Date(this.customStartDate);
-    const endDate = new Date(this.customEndDate);
+    const startDate = new Date(this.filtersMap.customStartDate);
+    const endDate = new Date(this.filtersMap.customEndDate);
     this.dateError = endDate < startDate;
   }
 
@@ -113,17 +112,11 @@ export class LeftSidebar {
   }
 
   applyFilter() {
-    console.log('start, end date',this.quickFilterDateObj);
-    console.log('statefilter',this.filtersMap.state);
-    console.log('clientfilter',this.filtersMap.client);
+    this.filterService.applyFilters(this.filterLocalKey);
   }
 
   clearAllFilters() {
-    this.quickFilterDateObj = {};
-    this.customEndDate = '';
-    this.customStartDate = '';
-    this.selectedQuickFilter = '';
-    this.filtersMap.state = [];
-    this.filtersMap.client = [];
+    this.filterService.clearFilters(this.filterLocalKey);
+    this.filtersMap = this.filterService.filtersMap;
   }
 }
