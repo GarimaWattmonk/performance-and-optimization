@@ -57,10 +57,10 @@
         @if(card.cardDataType === 'with-link') {
           @for (data of card.cardData; track $index) {
              @if(data.warning) {
-              <h6 >⚠️ Overall SLA Violations (New → Current > 24 hours)</h6>
+              <h6 >{{data.warning}}</h6>
             }
             @for (item of data.data; track $index) {
-              <div class="design-link-data">
+              <div class="design-link-data" (click)="openDetailPopup(data.type)">
                 <span class="status-label">{{item}}</span>
                 <span class="status-link">{{card.linkName}}</span>
               </div>
@@ -69,7 +69,7 @@
 
         } @else if (card.cardDataType === 'with-icon') {
           @for (data of card.cardData; track $index) {
-            <div class="design-icon-data">
+            <div class="design-icon-data" (click)="openDetailPopup('client')">
               <i [innerHTML]="icons.client"></i>
               <span class="status-label">{{data}}</span>
             </div>

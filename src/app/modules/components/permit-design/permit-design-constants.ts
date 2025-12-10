@@ -10,10 +10,12 @@ export const PE_DESIGN_CRITICAL_CARDS_DATA =  [
       {
         warning:'⚠️ Overall SLA Violations (New → Current > 24 hours)',
         data:['Overall SLA'],
+        type:'overall'
       },
       {
         warning:'⚠️ Individual Stage SLA Violations',
         data:['New','In Designing','Designing Completed','In Review'],
+        type:'per-stage'
       }],
     cardWarningNote:true,
     cardDataType: 'with-link',

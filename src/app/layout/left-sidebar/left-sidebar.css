@@ -80,6 +80,13 @@
   opacity: 0.85;
 }
 
+.apply-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #ccc;
+  border-color: #ccc;
+}
+
 .filter-block {
   display: flex;
   flex-direction: column;
@@ -90,6 +97,15 @@
   background: #FFF;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.10), 0 1px 2px -1px rgba(0, 0, 0, 0.10);
   width: 224px;
+}
+
+p {
+  color: red;
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 400;
+  font-family: Arimo;
+  font-style: normal;
 }
 
 .filter-title {
@@ -274,6 +290,7 @@ select {
 
 .filter-btn:hover {
   background: #E5E7EB;
+  cursor: pointer;
 }
 
 .filter-btn.active {

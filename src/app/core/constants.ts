@@ -12,7 +12,8 @@ export const CLIENTS = ['ABC Solar Corp',
   'PowerGen Industries'
 ];
 
-export const WEEK_WISE_FILTER = ['This Week','Last Week','Past 30 Days','Past 60 Days','Past 90 Days'];
+export const WEEK_WISE_FILTER = [{label:'This Week',value:'thisWeek'},{label:'Last Week',value:'lastWeek'},
+  {label:'Past 30 Days',value:'30Days'},{label:'Past 60 Days',value:'60Days'},{label:'Past 90 Days',value:'90Days'}];
 
 export const INFO_SVG = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                             <path d="M10.0003 18.3327C14.6027 18.3327 18.3337 14.6017 18.3337 9.99935C18.3337 5.39698 14.6027 1.66602 10.0003 1.66602C5.39795 1.66602 1.66699 5.39698 1.66699 9.99935C1.66699 14.6017 5.39795 18.3327 10.0003 18.3327Z" stroke="#101828" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
