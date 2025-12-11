@@ -5,7 +5,6 @@ import { Injectable } from '@angular/core';
 })
 export class FilterService {
   public LS_FILTER_KEY = 'dashboard-filters';
-
   filtersMap: any = {
     clients:[],
     states:[],
